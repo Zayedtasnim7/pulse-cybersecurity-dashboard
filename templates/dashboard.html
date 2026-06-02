@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid page">
+
+    <div class="topbar">
+        <div>
+            <p class="eyebrow">Live Security Overview</p>
+            <h1>Command Center</h1>
+            <p class="muted">Logged in as {{ session.get("username") }} · {{ session.get("role") }}</p>
+        </div>
+
+        <a href="/simulator" class="btn btn-pulse">Generate Attack Event</a>
+    </div>
+
+    <div class="row g-4 mt-2">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <p>Total Events</p>
+                <h2>{{ total_events }}</h2>
+                <span>System activity logged</span>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card success">
+                <p>Successful Logins</p>
+                <h2>{{ successful_logins }}</h2>
+                <span>Authenticated sessions</span>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card warning">
+                <p>High Alerts</p>
+                <h2>{{ high_alerts }}</h2>
+                <span>Needs review</span>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card danger">
+                <p>Critical Alerts</p>
+                <h2>{{ critical_alerts }}</h2>
+                <span>Immediate action</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-4">
+        <div class="col-lg-4">
+            <div class="panel">
+                <h4>Average Risk Score</h4>
+                <div class="risk-score">{{ avg_risk }}</div>
+                <p class="muted">Calculated from all stored security events.</p>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="panel">
+                <h4>Severity Breakdown</h4>
+                <canvas id="severityChart"></canvas>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="panel">
+                <h4>Event Categories</h4>
+                <canvas id="eventChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel mt-4">
+        <div class="section-header">
+            <div>
+                <h4>Recent Security Events</h4>
+                <p class="muted">Latest activity from database-backed monitoring.</p>
+            </div>
+            <a href="/events" class="btn btn-outline-light btn-sm">View Full Log</a>
+        </div>
+
+        <div class="event-list">
+            {% for event in recent_events %}
+            <div class="event-item">
+                <div>
+                    <strong>{{ event.event_type }}</strong>
+                    <p>{{ event.description }}</p>
+                    <small>{{ event.ip_address }} · {{ event.location }} · {{ event.created_at.strftime("%Y-%m-%d %H:%M:%S") }}</small>
+                </div>
+
+                <div class="event-right">
+                    <span class="risk-pill">Risk {{ event.risk_score }}</span>
+                    <span class="badge severity-{{ event.severity.lower() }}">{{ event.severity }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+
+<script>
+new Chart(document.getElementById("severityChart"), {
+    type: "doughnut",
+    data: {
+        labels: ["LOW", "HIGH", "CRITICAL"],
+        datasets: [{
+            data: [
+                Number('{{ severity_counts["LOW"] }}'),
+                Number('{{ severity_counts["HIGH"] }}'),
+                Number('{{ severity_counts["CRITICAL"] }}')
+            ],
+            borderWidth: 1
+        }]
+    }
+});
+
+new Chart(document.getElementById("eventChart"), {
+    type: "bar",
+    data: {
+        labels: ["Successful", "Failed", "Critical", "High"],
+        datasets: [{
+            label: "Events",
+            data: [
+                Number('{{ event_type_counts["Successful"] }}'),
+                Number('{{ event_type_counts["Failed"] }}'),
+                Number('{{ event_type_counts["Critical"] }}'),
+                Number('{{ event_type_counts["High"] }}')
+            ],
+            borderWidth: 1
+        }]
+    }
+});
+</script>
+{% endblock %}

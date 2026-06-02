@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid page">
+
+    <div class="topbar">
+        <div>
+            <p class="eyebrow">Attack Simulator</p>
+            <h1>Generate Security Events</h1>
+            <p class="muted">Create realistic cyber events to test the dashboard and detection pipeline.</p>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-3">
+        <div class="col-lg-6">
+            <div class="panel">
+                <h4>Simulate Threat Activity</h4>
+
+                <form method="POST" class="mt-4">
+                    <div class="mb-3">
+                        <label class="form-label">Event Type</label>
+                        <select class="form-select" name="event_type">
+                            <option value="BRUTE_FORCE">Brute Force Attack</option>
+                            <option value="SUSPICIOUS_IP">Suspicious IP</option>
+                            <option value="PRIVILEGE_ESCALATION">Privilege Escalation</option>
+                            <option value="MALWARE_ALERT">Malware Alert</option>
+                            <option value="SYSTEM_SCAN">System Scan</option>
+                            <option value="FAILED_LOGIN">Failed Login</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <input class="form-control" name="username" placeholder="example: admin">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">IP Address</label>
+                        <input class="form-control" name="ip_address" placeholder="example: 45.83.21.9">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Location</label>
+                        <input class="form-control" name="location" placeholder="example: Unknown / Houston, TX">
+                    </div>
+
+                    <button class="btn btn-pulse w-100">Generate Event</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="panel">
+                <h4>Why This Is Impressive</h4>
+                <p class="muted">
+                    This simulator makes PULSE feel like a real SOC dashboard because it creates
+                    database-backed security events, assigns severity, calculates risk scores,
+                    and updates analytics immediately.
+                </p>
+
+                <div class="feature-list">
+                    <div>Real-time event generation</div>
+                    <div>Risk scoring pipeline</div>
+                    <div>Threat classification</div>
+                    <div>Database-backed audit trail</div>
+                    <div>Dashboard analytics</div>
+                    <div>API-ready security data</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

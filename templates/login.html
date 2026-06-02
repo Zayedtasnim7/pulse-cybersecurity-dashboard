@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="login-wrapper">
+    <div class="login-card">
+        <h2 class="text-center mb-2">Welcome Back</h2>
+        <p class="text-center text-muted mb-4">Access the PULSE intelligence dashboard</p>
+
+        <form method="POST" action="/login">
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input name="username" class="form-control" required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Password</label>
+                <input name="password" type="password" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-pulse w-100">Sign In</button>
+        </form>
+
+        <p class="demo-text mt-4">
+            Demo login: <strong>admin</strong> / <strong>admin123</strong>
+        </p>
+    </div>
+</div>
+{% endblock %}

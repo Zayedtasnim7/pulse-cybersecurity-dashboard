@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid page">
+
+    <div class="topbar">
+        <div>
+            <p class="eyebrow">Security Event Log</p>
+            <h1>Investigation Console</h1>
+            <p class="muted">Search, filter, and review system activity.</p>
+        </div>
+    </div>
+
+    <div class="panel mt-3">
+        <form method="GET" class="row g-3">
+            <div class="col-md-5">
+                <input class="form-control" name="search" value="{{ search }}" placeholder="Search username, IP, type, description">
+            </div>
+
+            <div class="col-md-3">
+                <select class="form-select" name="severity">
+                    <option value="">All Severities</option>
+                    <option value="LOW" {% if severity == "LOW" %}selected{% endif %}>LOW</option>
+                    <option value="HIGH" {% if severity == "HIGH" %}selected{% endif %}>HIGH</option>
+                    <option value="CRITICAL" {% if severity == "CRITICAL" %}selected{% endif %}>CRITICAL</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <button class="btn btn-pulse w-100">Filter</button>
+            </div>
+
+            <div class="col-md-2">
+                <a href="/events" class="btn btn-outline-light w-100">Reset</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="panel mt-4">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Type</th>
+                        <th>User</th>
+                        <th>IP</th>
+                        <th>Location</th>
+                        <th>Severity</th>
+                        <th>Risk</th>
+                        <th>Source</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for event in events %}
+                    <tr>
+                        <td>{{ event.id }}</td>
+                        <td>{{ event.event_type }}</td>
+                        <td>{{ event.username }}</td>
+                        <td>{{ event.ip_address }}</td>
+                        <td>{{ event.location }}</td>
+                        <td>
+                            <span class="badge severity-{{ event.severity.lower() }}">{{ event.severity }}</span>
+                        </td>
+                        <td>{{ event.risk_score }}</td>
+                        <td>{{ event.source }}</td>
+                        <td>{{ event.created_at.strftime("%Y-%m-%d %H:%M:%S") }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if events|length == 0 %}
+            <p class="muted text-center mt-3">No events matched your filter.</p>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}
